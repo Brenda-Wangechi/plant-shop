@@ -1,0 +1,259 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding: 32px 28px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-banner {
+  display: grid;
+  gap: 26px;
+  padding: 28px 24px;
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  background: var(--code-bg);
+}
+
+.hero-content {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  letter-spacing: 0.22em;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+.hero-banner h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 3.8vw, 4.5rem);
+  line-height: 1.03;
+}
+
+.subtitle {
+  margin: 14px 0 0;
+  max-width: 720px;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.search-form {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+
+.search-form label {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.search-row input,
+.search-row button {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  font: inherit;
+}
+
+.search-row input {
+  background: var(--bg);
+  padding: 16px 18px;
+  color: var(--text-h);
+  min-width: 0;
+}
+
+.search-row input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.search-row button {
+  padding: 16px 22px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-row button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.plant-listing {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.plant-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 0 4px;
+}
+
+.plant-stats p {
+  margin: 0;
+  color: var(--text-h);
+  font-size: 0.98rem;
+}
+
+.clear-search {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-h);
+  padding: 12px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.plant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.plant-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: rgba(0, 0, 0, 0.05) 0 12px 26px -18px;
+}
+
+.plant-card.out-of-stock {
+  filter: grayscale(0.4);
+}
+
+.plant-image {
+  width: 100%;
+  min-height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.plant-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+}
+
+.plant-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.plant-meta h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.price {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.description {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.plant-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.stock-badge {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  color: white;
+  background: var(--accent);
+}
+
+.plant-card.out-of-stock .stock-badge {
+  background: #ff6b6b;
+}
+
+.stock-toggle {
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text-h);
+  cursor: pointer;
+  padding: 12px 18px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.stock-toggle:hover {
+  background: var(--accent-bg);
+  transform: translateY(-1px);
+}
+
+.status-message {
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  color: var(--text-h);
+  background: var(--code-bg);
+}
+
+.status-error {
+  color: #b8255f;
+}
+
+@media (max-width: 1024px) {
+  .plant-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .app-shell {
+    padding: 24px 18px 40px;
+  }
+
+  .search-row {
+    grid-template-columns: 1fr;
+  }
+
+  .plant-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-banner {
+    padding: 22px 18px;
+  }
+}
